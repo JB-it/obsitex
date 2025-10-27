@@ -39,6 +39,7 @@ class ObsidianParser:
         appendix_marker: str = DEFAULT_APPENDIX_MARKER,
         bibliography_marker: str = DEFAULT_BIBLIOGRAPHY_MARKER,
         base_hlevel: int = 0,
+        md_encoding: str = "utf-8",
         custom_blocks: Sequence[Type[LaTeXBlock]] = [],
         default_parseable_blocks: Sequence[Type[LaTeXBlock]] = PARSEABLE_BLOCKS,
     ):
@@ -49,6 +50,7 @@ class ObsidianParser:
         self.bibliography_marker = bibliography_marker
         self.out_bitex_path = out_bitex_path
         self.parseable_blocks = custom_blocks + default_parseable_blocks
+        self.md_encoding = md_encoding
 
         # Construct an execution plan, which will collect the jobs to run from
         # the files and pths provided
@@ -78,7 +80,7 @@ class ObsidianParser:
         if adjust_hlevel:
             self.latest_parsed_hlevel = self.base_hlevel - 1
 
-        self.execution_plan.add_file(file_path)
+        self.execution_plan.add_file(file_path, self.md_encoding)
 
     def add_dir(self, dir_path: Path):
         self.execution_plan.add_dir(dir_path)

@@ -12,8 +12,8 @@ def assure_file(path: Optional[Path]):
         raise ValueError(f"Path {path} is not a file.")
 
 
-def read_file(file_path: Path) -> str:
+def read_file(file_path: Path, encoding: str) -> str:
     assure_file(file_path)
 
-    with open(file_path, "r") as file:
+    with open(file_path, "r", encoding=encoding) as file:
         return file.read()
