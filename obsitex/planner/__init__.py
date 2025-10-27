@@ -96,11 +96,11 @@ class ExecutionPlan:
     def add_citations(self, text: str):
         self._citation_keys.update(find_all_citations(text))
 
-    def add_file(self, file_path: Path):
+    def add_file(self, file_path: Path, encoding: str = "utf-8"):
         assure_file(file_path)
 
         # Read the file contents
-        file_contents = read_file(file_path)
+        file_contents = read_file(file_path, encoding=encoding)
         self._n_files_read += 1
 
         # Extract citations from the file
